@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WanderWorld - Travel Agency</title>
+
+<style>
+
+/* GENERAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f8fb;
+    color: #333;
+}
+
+/* NAVIGATION */
+header {
+    background: #073b4c;
+    padding: 20px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar h1 {
+    color: #ffd166;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #ffd166;
+}
+
+/* HERO BANNER */
+.hero {
+    min-height: 450px;
+    background:
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600")
+    center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    background: #ef476f;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #d62850;
+    transform: scale(1.05);
+}
+
+/* COMMON SECTION */
+.section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #073b4c;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+/* TOUR PACKAGES */
+.package-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.package-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.package-card:hover {
+    transform: translateY(-10px);
+}
+
+.package-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.package-card h3 {
+    margin: 15px;
+    color: #073b4c;
+}
+
+.package-card p {
+    margin: 10px 15px;
+}
+
+.price {
+    color: #ef476f;
+    font-weight: bold;
+}
+
+/* ITINERARY */
+.itinerary {
+    background: #e5f3f5;
+}
+
+.itinerary-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.itinerary-box article {
+    background: white;
+    padding: 25px;
+    border-left: 5px solid #06d6a0;
+    border-radius: 8px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.itinerary-box article:hover {
+    transform: translateX(5px);
+}
+
+.itinerary-box h3 {
+    color: #073b4c;
+    margin-bottom: 10px;
+}
+
+/* CUSTOMER REVIEWS */
+.review-container {
+    display: flex;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.review-card {
+    flex: 1;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+}
+
+.review-card h3 {
+    color: #073b4c;
+    margin-bottom: 10px;
+}
+
+.stars {
+    color: #ffb703;
+    margin-bottom: 10px;
+}
+
+/* INQUIRY FORM */
+.contact {
+    background: #e5f3f5;
+}
+
+.contact form {
+    max-width: 550px;
+    margin: 30px auto 0;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.contact label {
+    display: block;
+    margin: 12px 0 7px;
+    font-weight: bold;
+}
+
+.contact input,
+.contact select,
+.contact textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.contact input:focus,
+.contact select:focus,
+.contact textarea:focus {
+    border-color: #06a6a6;
+}
+
+.contact textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.contact button {
+    width: 100%;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+/* FOOTER */
+footer {
+    background: #073b4c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .package-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-container {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .hero h2 {
+        font-size: 25px;
+    }
+
+    .package-container,
+    .itinerary-box {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 40px 5%;
+    }
+
+    .contact form {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<nav class="navbar">
+    <h1>WanderWorld</h1>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#itinerary">Itinerary</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+    <div>
+        <h2>Explore The World With Us</h2>
+        <p>Discover beautiful destinations and create unforgettable memories.</p>
+        <a href="#packages" class="btn">Explore Packages</a>
+    </div>
+</section>
+
+<!-- TOUR PACKAGES -->
+<section id="packages" class="section">
+
+    <h2>Our Tour Packages</h2>
+    <p>Choose your perfect holiday destination</p>
+
+    <div class="package-container">
+
+        <article class="package-card">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600" alt="Mountain landscape">
+            <h3>Manali Tour</h3>
+            <p>Enjoy mountains, snowfall and beautiful valleys.</p>
+            <p class="price">₹8,999 / person</p>
+            <a href="#contact" class="btn">Book Now</a>
+        </article>
+
+        <article class="package-card">
+            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600" alt="Beautiful beach">
+            <h3>Goa Tour</h3>
+            <p>Experience beaches, nightlife and water sports.</p>
+            <p class="price">₹12,999 / person</p>
+            <a href="#contact" class="btn">Book Now</a>
+        </article>
+
+        <article class="package-card">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600" alt="Taj Mahal">
+            <h3>Agra Tour</h3>
+            <p>Explore historical monuments and Indian culture.</p>
+            <p class="price">₹4,999 / person</p>
+            <a href="#contact" class="btn">Book Now</a>
+        </article>
+
+    </div>
+</section>
+
+<!-- ITINERARY -->
+<section id="itinerary" class="section itinerary">
+
+    <h2>Sample Travel Itinerary</h2>
+
+    <div class="itinerary-box">
+
+        <article>
+            <h3>Day 1 - Arrival</h3>
+            <p>Arrival at destination, hotel check-in and local sightseeing.</p>
+        </article>
+
+        <article>
+            <h3>Day 2 - Adventure</h3>
+            <p>Enjoy sightseeing, adventure activities and local food.</p>
+        </article>
+
+        <article>
+            <h3>Day 3 - Exploration</h3>
+            <p>Visit famous tourist attractions and shopping markets.</p>
+        </article>
+
+        <article>
+            <h3>Day 4 - Departure</h3>
+            <p>Breakfast, hotel checkout and return journey.</p>
+        </article>
+
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="section">
+
+    <h2>Customer Reviews</h2>
+
+    <div class="review-container">
+
+        <article class="review-card">
+            <h3>Rahul Sharma</h3>
+            <p class="stars">★★★★★</p>
+            <p>"Amazing experience! The trip was well organised and enjoyable."</p>
+        </article>
+
+        <article class="review-card">
+            <h3>Priya Verma</h3>
+            <p class="stars">★★★★★</p>
+            <p>"Excellent service and beautiful destinations. Highly recommended!"</p>
+        </article>
+
+        <article class="review-card">
+            <h3>Arjun Mehta</h3>
+            <p class="stars">★★★★☆</p>
+            <p>"A memorable holiday with comfortable hotels and great service."</p>
+        </article>
+
+    </div>
+</section>
+
+<!-- INQUIRY FORM -->
+<section id="contact" class="section contact">
+
+    <h2>Travel Inquiry Form</h2>
+    <p>Plan your next trip with us!</p>
+
+    <form action="#" method="post">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="destination">Choose Destination</label>
+        <select id="destination" name="destination" required>
+            <option value="">Select Destination</option>
+            <option value="manali">Manali</option>
+            <option value="goa">Goa</option>
+            <option value="agra">Agra</option>
+        </select>
+
+        <label for="date">Travel Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="people">Number of Travellers</label>
+        <input type="number" id="people" name="people" min="1" placeholder="Number of travellers" required>
+
+        <label for="message">Additional Requirements</label>
+        <textarea id="message" name="message" placeholder="Tell us about your travel plans"></textarea>
+
+        <button type="submit" class="btn">Submit Inquiry</button>
+
+    </form>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 WanderWorld Travel Agency. All Rights Reserved.</p>
+    <p>Explore More | Travel More | Live More</p>
+</footer>
+
+</body>
+</html>
